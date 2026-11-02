@@ -65,6 +65,6 @@ Every pull request and push to `master` and `main` executes automated validation
 
 1. **Dependency Audit:** Checks for CVEs using clean lockfiles (`npm audit`).
 2. **Typecheck:** Static analysis across all files (`tsc --noEmit`).
-3. **Security Test Suite:** Runs all 72 security and regression tests with Vitest.
+3. **Security Test Suite:** Runs all 75 security and regression tests with Vitest.
 4. **Production Build:** Compiles all 27 App Router routes.
 

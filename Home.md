@@ -90,6 +90,6 @@ Explore the technical chapters below for in-depth engineering breakdowns:
 | :--- | :---: | :---: |
 | **Vulnerabilities** | `0` | Pass: 0 vulnerabilities (`npm audit`) |
 | **Static Typing** | `100% Strict` | Pass: `tsc --noEmit` Exit 0 |
-| **Automated Tests** | `> 50 tests` | Pass: 72 tests passed (100%) |
+| **Automated Tests** | `> 50 tests` | Pass: 75 tests passed (100%) |
 | **Container User** | `Non-Root` | Pass: `nextjs:nodejs` (UID 1001) |
 | **Production Build** | `Zero-Error` | Pass: 27 routes compiled (`npm run build`) |
