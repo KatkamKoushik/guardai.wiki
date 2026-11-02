@@ -61,10 +61,34 @@ docker compose ps
 
 ## Continuous Integration (`.github/workflows/ci.yml`)
 
-Every pull request and push to `master` and `main` executes automated validation:
+Every push to `master`, `main`, `feature/**`, and `docs/**` (as well as pull requests) triggers an automated multi-job pipeline:
 
-1. **Dependency Audit:** Checks for CVEs using clean lockfiles (`npm audit`).
-2. **Typecheck:** Static analysis across all files (`tsc --noEmit`).
-3. **Security Test Suite:** Runs all 75 security and regression tests with Vitest.
-4. **Production Build:** Compiles all 27 App Router routes.
+```mermaid
+flowchart LR
+    subgraph Job1["Job 1: Security & Typecheck"]
+        Audit["npm audit --audit-level=high"]
+        Typecheck["npm run typecheck"]
+    end
 
+    subgraph Job2["Job 2: Unit & Stress Suite"]
+        Vitest["Vitest Suite (80 Tests)<br/>SSRF, Heuristics, Stress"]
+    end
+
+    subgraph Job3["Job 3: Production Build"]
+        Build["npm run build<br/>27 App Router Routes"]
+    end
+
+    subgraph Job4["Job 4: End-to-End Tests"]
+        Playwright["Playwright Chromium (11 Tests)<br/>Health, Scan, Navigation"]
+    end
+
+    Job1 --> Job3
+    Job3 --> Job4
+```
+
+### Pipeline Jobs Breakdown
+
+1. **Security Audit & Typecheck:** Clean lockfile dependency check (`npm audit --audit-level=high`) and strict zero-error TypeScript validation (`tsc --noEmit`).
+2. **Unit, Regression & Stress Suite:** Parallel execution of 80 tests covering SSRF loopback protections, Shannon entropy calculation, cryptographic TLS verification, constant-time compare, and concurrency bursts (500 security header checks, 100 concurrent SSRF queries).
+3. **Optimized Production Build:** Full Turbopack compilation verifying zero build errors, asset compilation, and route generation across all 27 routes.
+4. **Playwright End-to-End Suite:** Spin-up of production server on port 3000, Chromium browser execution, API health and readiness validation, SSRF boundary blocking, and client page navigation.

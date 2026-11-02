@@ -80,7 +80,7 @@ Explore the technical chapters below for in-depth engineering breakdowns:
 5. **[Deployment & DevOps](Deployment-and-DevOps)**
    * 4-Stage rootless Docker containerization (`node:22-alpine`).
    * Automated container healthchecks and PostgreSQL 16 Alpine orchestration.
-   * Continuous Integration pipeline with static analysis and Vitest test matrix.
+   * Continuous Integration 4-stage pipeline with static analysis, 80 Vitest unit/stress tests, and 11 Playwright E2E tests.
 
 ---
 
@@ -90,6 +90,6 @@ Explore the technical chapters below for in-depth engineering breakdowns:
 | :--- | :---: | :---: |
 | **Vulnerabilities** | `0` | Pass: 0 vulnerabilities (`npm audit`) |
 | **Static Typing** | `100% Strict` | Pass: `tsc --noEmit` Exit 0 |
-| **Automated Tests** | `> 50 tests` | Pass: 75 tests passed (100%) |
+| **Automated Tests** | `> 50 tests` | Pass: 91 tests passed (80 Unit/Stress + 11 Playwright E2E) |
 | **Container User** | `Non-Root` | Pass: `nextjs:nodejs` (UID 1001) |
 | **Production Build** | `Zero-Error` | Pass: 27 routes compiled (`npm run build`) |
